@@ -70,6 +70,7 @@ Unfortunately, this Bootstrap class function is somehow blocked since we already
 Fortunately they have this responsive table functionality as an extension. The code can be obtained by CDN (Content Delivery Network) or downloaded directly from [datatables.net download release](https://datatables.net/download/release) page. WARNING: just remember to take the proper parameters:
 1. In the styling option choose the Bootstrap 3
 2. Then browse in the extension section find responsive.
+
 There should be three files, one is for CSS and two are for the js folder. Just like the initial datatables.net since we use Bootstrap 3 as styling code we have to reference one link for CSS and two script for js. Remember to put it in the same plugin folder as the datatables.net plugin in the [view/bower_components/datatables.net-bs/css](https://github.com/mooracle/trialpos/tree/user_module/view/bower_components/datatables.net-bs/css) and [view/bower_components/datatables.net-bs/js](https://github.com/mooracle/trialpos/tree/user_module/view/bower_components/datatables.net-bs/js) folders respectively.
 Then connect them both by add this code in the [view/template.php](https://github.com/mooracle/trialpos/blob/user_module/view/template.php) file:
 ```html
