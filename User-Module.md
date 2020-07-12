@@ -41,3 +41,8 @@ this will be connected to the modal function below:
             <!-- form for username -->
 ```
 This mostly the work of an input form with many user inputs. Much of the classes are from the Bootstrap classes. Also since the input also utilize file upload for the user picture I need to configure the form with enctype (encryption type):multipart/form-data.
+
+From the bootstrap the [form-group input class](https://www.w3schools.com/bootstrap4/bootstrap_forms_input_group.asp) explanation. 
+The icon mostly from the [font-awesome](https://fontawesome.com/) visit their website for more information.
+for input group addon. can be learned more from this [w3 schools bootstrap](https://www.w3schools.com/bootstrap4/bootstrap_forms_input_group.asp)
+
