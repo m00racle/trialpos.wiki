@@ -3,4 +3,4 @@ This Diagram is last updated after the user_module commit [da7d9fef85469de52ccef
 
 ## Class Diagram
 
-![UML Class Diagram](https://1drv.ms/u/s!AodLTD09H-qThkcw_FvAwGG0Zi6m?e=FmJMmA)
+![UML Class Diagram](https://photos.app.goo.gl/H3cUgdooxd8HTqWm9)
