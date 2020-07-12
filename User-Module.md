@@ -46,3 +46,36 @@ From the bootstrap the [form-group input class](https://www.w3schools.com/bootst
 The icon mostly from the [font-awesome](https://fontawesome.com/) visit their website for more information.
 for input group addon. can be learned more from this [w3 schools bootstrap](https://www.w3schools.com/bootstrap4/bootstrap_forms_input_group.asp)
 
+## DataTable Plugin
+In order to make more dynamic table a special plugin is needed. As in the AdminLTE template there is one plugin located in this project folder: [view/bower_components/datatables.net-bs](https://github.com/mooracle/trialpos/tree/master/view/bower_components/datatables.net-bs).
+This plugin is made by [datatables.net](https://datatables.net/) and give more interactive dynamic functionalities such as search function.
+Inside that plugin there are two folders which consist of CSS and Javascript folders that must be added as reference in the [view/template.php](https://github.com/mooracle/trialpos/blob/user_module/view/template.php) file:
+```html
+<!-- DataTables -->
+  <link rel="stylesheet" href="view/bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css">
+
+ <!-- DataTables -->
+  <script src="view/bower_components/datatables.net/js/jquery.dataTables.min.js"></script>
+  <script src="view/bower_components/datatables.net-bs/js/dataTables.bootstrap.min.js"></script>
+```
+both script and link are the reference to the DataTable class used to create dynamic table here. NOTE: the script there also consist of two files the jQuery type and bootstrap type. This is because we use the bootstrap 3 as the layout programming language.
+Then in order to activate this functionalities after adding the references, Javascript is need to be added in the [view/js/template.js](https://github.com/mooracle/trialpos/blob/user_module/view/js/template.js) file:
+```javascript
+// DATA TABLES:
+$(".tables").DataTable();
+```
+### The Limitation of DataTable.net
+Although the [datatables.net](https://datatables.net/) give a dynamic look on the user data table but when the table was tested for smartphone portrait screen the table was not displayed correctly. The screen is too small to display the whole table. In order to display the whole table in the most proper way the app needs to add another functionality called responsive table. Bootstrap by default has this kind of functionality in the form of class="table-responsive" as explained in this [w3schools.com](https://www.w3schools.com/bootstrap/bootstrap_tables.asp) page. 
+Unfortunately, this Bootstrap class function is somehow blocked since we already use plugins from the [datatables.net](https://datatables.net/). Thus, the responsive table functionalities must also come from [datatables.net](https://datatables.net/). 
+Fortunately they have this responsive table functionality as an extension. The code can be obtained by CDN (Content Delivery Network) or downloaded directly from [datatables.net download release](https://datatables.net/download/release) page. WARNING: just remember to take the proper parameters:
+1. In the styling option choose the Bootstrap 3
+2. Then browse in the extension section find responsive.
+There should be three files, one is for CSS and two are for the js folder. Just like the initial datatables.net since we use Bootstrap 3 as styling code we have to reference one link for CSS and two script for js. Remember to put it in the same plugin folder as the datatables.net plugin in the [view/bower_components/datatables.net-bs/css](https://github.com/mooracle/trialpos/tree/user_module/view/bower_components/datatables.net-bs/css) and [view/bower_components/datatables.net-bs/js](https://github.com/mooracle/trialpos/tree/user_module/view/bower_components/datatables.net-bs/js) folders respectively.
+Then connect them both by add this code in the [view/template.php](https://github.com/mooracle/trialpos/blob/user_module/view/template.php) file:
+```html
+<link rel="stylesheet" href="view/bower_components/datatables.net-bs/css/responsive.bootstrap.min.css">
+<script src="view/bower_components/datatables.net-bs/js/dataTables.responsive.min.js"></script>
+<script src="view/bower_components/datatables.net-bs/js/responsive.bootstrap.min.js"></script>
+```
+NOTE: you may need to clear cache to the browser in order the changes to happen. 
+After this the user table should be able to response to the narrow width of a smartphone screen and adapt its presentation.
