@@ -1,4 +1,4 @@
-# Login Module
+# Login Page
 To login into the app the user must provide username and password.
 There are no link to allow the user to make his or her own account since this is a close system thus all users must be verified by admin. Then admin will provide the accounts for them.
 There is also no link to ask for hint if the user forgets his or her password. If this happen or if there are troubles that prevent them from logging in then they must contact the admin.
