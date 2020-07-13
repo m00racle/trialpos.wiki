@@ -80,3 +80,47 @@ Then connect them both by add this code in the [view/template.php](https://githu
 ```
 NOTE: you may need to clear cache to the browser in order the changes to happen. 
 After this the user table should be able to response to the narrow width of a smartphone screen and adapt its presentation.
+
+## Uploading User Image
+User can upload their image as part of new user data. The specification for the image that can be uploaded are:
+1. The image file type is jpeg or png.
+2. The image size maximum 1MB.
+Those two requirements are being enforced in the Javascript file view/js/user.js.
+To connect this Javascript file to the view module the reference must be added to the view/template.php:
+```html
+<script src="view/js/user.js"></script>
+```
+Therefore the objective of the Javascript file view/js/user.js are:
+1. Validate the image input as specified.
+2. handle the file upload and serialization.
+3. handle the preview of the image on the modal page.
+The validation first must take the data of the image uploaded. This can be done using:
+```javascript
+var pict = this.files[0];
+```
+But how does this command knows which file to bind? Easy this Javascript file view/js/user.js intended to handle the behavior of the class newPict:
+```javascript
+$(".newPict").change(function()());
+```
+that code above means if the element that declared has this class is changed then the function is called and run.
+Then the function will take the file and observe the data related to the file as denoted in index 0.
+
+If all requirements are fulfilled by the uploaded file then the file will be serialized using this javscript command:
+```javascript
+ var dataPict = new FileReader;
+    dataPict.readAsDataURL(pict);
+```
+this file reader will convert the pict variable (which is the file uploaded) and then serialized it, and turning it into URL form.
+NOTE:the comment in the committed source code at the [hash file](https://github.com/mooracle/trialpos/commit/e4a2d726cb7f1aed534aa1e49a60237f37ed481b#diff-64f46b3b3327bc5d43491adc535e5131) was not accurate.
+
+Then in order to preview the uploaded file on the modal the javascript function need to de-serialize the file. To do this the app need this code:
+```javascript
+var routePict = event.target.result;
+```
+this code is to make a variable routePict that will hold the pict URL. Then we need to bind it into the element that has preview class in this case the plain image element in the modal add user. 
+```javascript
+$(".preview").attr("src", routePict);
+```
+the .attr method is a JQuery method that according to the [w3schools](https://www.w3schools.com/jquery/html_attr.asp#:~:text=The%20attr()%20method%20sets,of%20the%20FIRST%20matched%20element.) The attr() method sets or returns attributes and values of the selected elements.
+
+When this method is used to return the attribute value, it returns the value of the FIRST matched element. In  this case the attribute is src which in the HTML term is used to reference an URL. In this case the URL is the reference to the pict uploaded.
