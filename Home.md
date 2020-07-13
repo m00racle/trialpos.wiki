@@ -10,3 +10,6 @@ With some other derivatives of those programming languages.
 There are also some plugins and templates:
 * AdminLTE for templates on the web page
 * MySQL database for data persistence.
+
+# NOTES
+1. The classes in the php files have mostly static methods this is due to precaution since some host servers have set their php.ini configuration to prevent the non static methods to run.
