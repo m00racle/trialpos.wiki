@@ -124,3 +124,50 @@ $(".preview").attr("src", routePict);
 the .attr method is a JQuery method that according to the [w3schools](https://www.w3schools.com/jquery/html_attr.asp#:~:text=The%20attr()%20method%20sets,of%20the%20FIRST%20matched%20element.) The attr() method sets or returns attributes and values of the selected elements.
 
 When this method is used to return the attribute value, it returns the value of the FIRST matched element. In  this case the attribute is src which in the HTML term is used to reference an URL. In this case the URL is the reference to the pict uploaded.
+
+## Encrypting Password
+
+In order to increase security in the app the password need to be encrypted. To encrypt the password input form the user when we added a user we use in house PHP method crypt() like this:
+```php
+ // ENCRYPT THE PASSWORD INPUT:
+          $salt = '$2a$07$usesomesillystringforsalt$'; // NOTE: blowfish salt!
+          $encryptor = crypt($_POST['newPass'], $salt);
+          // crypt ( string $str [, string $salt ] ) : string
+          // crypt() will return a hashed string using the standard Unix DES-based
+          // algorithm or alternative algorithms that may be available on the system.
+
+          // UPLOAD NEW USER DATA TO THE DATABASE;
+```
+This salt is the default salt for blowfish encryption algorithm. This is located in the user add section. After using this method the password input in the login section will also need to be encrypted with the same salt and encryption method:
+```php
+// encrypt the password input;
+          $salt = '$2a$07$usesomesillystringforsalt$'; // NOTE: blowfish salt!
+          $encryptedLogin = crypt($_POST['txtpass'], $salt);
+```
+Note that in the login section the input that will be encrypted is the $_POST['txtpass'] which is the user input from the login form.
+
+## Session Variables
+This time since the app already use encryption method thus the previous debugging user created for testing will be invalid to be use for login. Thus it will be wiser to delete them all:
+1. Delete their user image folders
+2. Delete their data from the user table in the database.
+
+For the record, it still has one invalid user left just in case I need to workaround when the encryption failed to work.
+
+Next is the Session variables. Session are an array of data that has the nature as global variable. We already have one Session variable that is login. We will add 5 more based on the user table headers: (controller/controluser.php)
+```php
+        // SESSION VARIABLES:
+            $_SESSION['login'] = 'ok';
+            // $_SESSION['username'] = $response['username'];
+            $_SESSION['userid'] = $response['userid'];
+            $_SESSION['fullname'] = $response['fullname'];
+            $_SESSION['username'] = $response['username'];
+            $_SESSION['picture'] = $response['picture'];
+            $_SESSION['role'] = $response['role'];
+```
+
+The first use of these session variables are in the header module (view/module/header.php).
+```php
+            <?php echo '<img src="'.$_SESSION["picture"].'" class="user-image">'; ?>
+            <span class="hidden-xs"><?php echo "Hello: ".$_SESSION['fullname']; ?></span>
+```
+The code change the full name of the logged user and their respective photo. Since I still add default profile picture although the added users did not add theirs when registered, thus I still can use the similar src referral syntax as png or jpeg images. Note this is different with the course.
