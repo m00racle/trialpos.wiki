@@ -266,3 +266,53 @@ Make file in the AJAX folder which has 4 alternatives since we want to use the b
  ?>
 ```
 this is the best practice since we use setter to pass he idUser variable from javscript to class AjaxUser. Note in the method ajaxEditUser() return using echo rather than return. The echo being encoded in JSON format is being captured by the AJAX function JQuery in view\js\user.js.
+
+## Edit Photo
+Here some changes and answer form previous problems. The first problem is the failure to override default picture when creating New user. The problem lies here: (controller/controluser.php):
+```php
+ $route = '';
+          if (isset($_FILES["newPict"]["tmp_name"])) {
+            // code...upload the photo to the view/img/user folder;
+```
+this code supposedly set the $route='' if there is no file selected. Unfortunately the variable $_FILES["newPict"]["tmp_name"] will always be set whenever the Save new user button is pressed. Thus that if statement will always return true. In order to avoid getting bug of no picture processed I decided to specified else as alternative scenario when a user does not upload their image. Therefore, it does not matter if a user upload a profile picture or not, he or she will still obtain a unique folder with user default profile picture inside. 
+
+Next bug is the failure to generate random number. This is a pure syntax error which was not being detected prior to the run. here is the syntax error: (controller/controluser.php)
+```php
+if ($_FILES["newPict"]["type"] == "image/jpeg") {
+              // code...save the image inside the folder created earlier;
+              // the filename will be a random number between 100 to 999;
+              $randomNumber = at_rand(100,999); // NOTE: at_rand is a php method;
+```
+The at_rand function does not exist in the PHP library. The correct name function for generating random integer is [mt_rand()](https://www.w3schools.com/php/func_math_mt_rand.asp). Since I already set the first upload of the picture as string name profile followed by extension according to the image type I then faced with the second bug when creating the edit user method.
+
+The general rule of file management stated that if a user upload a file with the same path as the previous file the later will be overwritten. Although this rule does apply there is one big caveat to notice. That is the cache after the page was loaded. This caused problem when the test run for editing the user picture is being run. 
+
+Although the image in the file system of the server has already changed, the user profile picture displayed in the browser still remain as the old one. Only after I clear the cache and refresh the page the picture then changed. Refreshing the browser page will result the same bug as previous. Even as I add PHP function [clearstatcache()](https://www.w3schools.com/php/func_filesystem_clearstatcache.asp) in the response ok handler the bug still persist. 
+
+Thus it is clear that the problem is the cache. In order to do this I need to save the modified user photo with different path name from the previous. Fortunately,  the random number generator is already fixed. The problem here is to delete the previous profile picture. In order to conserve space we need to use the PHP function [unlink()](https://www.php.net/manual/en/function.unlink.php). At first the unlink process is done after if statement to test whether the edit picture value is set which above already explained why this is always TRUE. This creates bug when we edit a user and click save even as we did not include the modification of the picture it still delete the picture and change it to default user picture. 
+
+There are two proposed solution: (controller/controluser.php)
+```php
+if (isset($_FILES["editPict"]["tmp_name"]) && !empty($_FILES["editPict"]["tmp_name"])) {
+```
+this solution also test even if the ($_FILES["editPict"]["tmp_name"]) is set but if it is empty it will still not being processed thus the $route will remain the same and the picture is preserved.
+
+I choose the second solution: (controller/controluser.php)
+```php
+if ($_FILES["editPict"]["type"] == "image/jpeg") {
+              // code...save the image inside the folder created earlier;
+              // delete the existing pict file if new one exist;
+              unlink($_POST['currentPict']);
+....
+ } elseif ($_FILES["editPict"]["type"] == "image/png") {
+              // code...file png;
+              // delete the existing pict file if new one exist;
+              unlink($_POST['currentPict']);
+....
+} else {
+              // code...just use the current user picture;
+              $route = $_POST['currentPict'];
+```
+I only unlink when it is clear that the picture uploaded is a type of jpg or png. If it is empty it will fall to else category thus I set the route to remain the same and not to delete (unlink) the old profile pic.
+
+NOTE: as I only modify the edit user picture code to incorporate random number the new added user will still have profile.png or profile.jpg as their first profile picture. As long as the file name changed in the edit process the new profile picture will automatically showed in the browser right away. This is the main function of a random generated number, to ensure the file path is different than the one in the cache thus tell the browser they need to fetch a new user profile picture from the server not from the cache.
