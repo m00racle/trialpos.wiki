@@ -171,3 +171,98 @@ The first use of these session variables are in the header module (view/module/h
             <span class="hidden-xs"><?php echo "Hello: ".$_SESSION['fullname']; ?></span>
 ```
 The code change the full name of the logged user and their respective photo. Since I still add default profile picture although the added users did not add theirs when registered, thus I still can use the similar src referral syntax as png or jpeg images. Note this is different with the course.
+
+## Edit User
+
+To edit user we incorporate JQuery AJAX to do the job. This and being supported with php will make handling the data and displaying it in the modal for editing user much easier.
+
+But first we need to build the modal for editing user data. Basically, this modal is the same as the Add User modal, thus we can use it as a basic. To call this user edit modal we put the class in the user edit button which is the button with the pencil icon on it: (view\module\user.php)
+```html
+<button class="btn btn-warning btnEditUser" idUser="'.$data["userid"].'" data-toggle="modal"
+                        data-target="#modalEditUser"><i class="fa fa-pencil"></i></button>
+```
+As you can see the data-target attribute targeting the modalEditUser which is the name of our modal. Note also we add new class btnEditUser which will be used in the Javascript as reference to capture event in this case when user click the button. Also we created new new attribute idUser which is not the standard HTML attribute for a button. This new attribute will also be used to store a value in this case userid from the database for the respective user. This userid will be the key to determine which user will be edited.
+
+Then we make a javascript to capture and handle click event for the edit button: (view\js\user.js)
+```javascript
+$(".btnEditUser").click(function() {
+  //capture the inputs using the HTML attribute idUser;
+  var idUser = $(this).attr("idUser");
+
+ 
+})
+```
+Note the event click is being handled by a function that first capture the data in the attribute "idUser" from the HTML and store it in variable idUser. Then we prepare a specialized object to list the data in the javascript called [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData)() class:
+```javascript
+  var datos = new FormData();
+
+  // append userid which is stored in idUser variable;
+  datos.append('idUser', idUser);
+```
+Then we call [Ajax for JQuery](https://api.jquery.com/jquery.ajax/) after making sure that we did not install the lite version of JQuery. Pass some parameters also. 
+```javascript
+ $.ajax({
+    url:"ajax/userajax2.php",
+    method: "POST",
+    data: datos,
+    cache: false,
+    contentType: false,
+    processData: false,
+    dataType: "json",
+    success: function(response){
+      // console.log("response", response); // NOTE: debug!
+      $("#editName").val(response["fullname"]);
+      // NOTE: the #editName denotes the input id not the name!
+      // NOTE: the response is just an array form of the data from the database thus the key of
+      // NOTE: the full name data is still fullname
+      $("#editUser").val(response["username"]);
+      $("#editRole").html(response["role"]);
+      // NOTE: this one uses html instead of val since the id is int he option not in select ot input!
+    }
+  });
+```
+Basically AJAX will sent the data named datos using POST method to the URL specified in parameter to be handled there and wait for response. If the response is success ti will call a function to handle what the response from the URL is. Note that the response from the handler is formatted in JSON.
+
+Make file in the AJAX folder which has 4 alternatives since we want to use the best practice: (ajax\userajax2.php)
+```php
+<?php
+  require_once "../controller/controluser.php";
+  require_once "../model/usermodel.php";
+
+  // code...make a class;
+  /**
+   *Class ajaxUser to operate the ajax through method;
+   */
+  class AjaxUser
+  {
+    // properties;
+    private $idUser;
+
+    // setter;
+    public function setIdUser($input='')
+    {
+      // code...set the idUser variable;
+      $this->idUser = $input;
+    }
+
+    public function ajaxEditUser()
+    {
+      // code...
+      $item = "userid";
+      $value = $this->idUser;
+
+      $response = UserController::ctrDataUser($item, $value);
+
+      echo json_encode($response);
+    }
+
+  }
+
+  if (isset($_POST["idUser"])) {
+    $editor = new AjaxUser();
+    $editor -> setIdUser($_POST["idUser"]);
+    $editor -> ajaxEditUser();
+  }
+ ?>
+```
+this is the best practice since we use setter to pass he idUser variable from javscript to class AjaxUser. Note in the method ajaxEditUser() return using echo rather than return. The echo being encoded in JSON format is being captured by the AJAX function JQuery in view\js\user.js.
