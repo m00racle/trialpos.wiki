@@ -316,3 +316,21 @@ if ($_FILES["editPict"]["type"] == "image/jpeg") {
 I only unlink when it is clear that the picture uploaded is a type of jpg or png. If it is empty it will fall to else category thus I set the route to remain the same and not to delete (unlink) the old profile pic.
 
 NOTE: as I only modify the edit user picture code to incorporate random number the new added user will still have profile.png or profile.jpg as their first profile picture. As long as the file name changed in the edit process the new profile picture will automatically showed in the browser right away. This is the main function of a random generated number, to ensure the file path is different than the one in the cache thus tell the browser they need to fetch a new user profile picture from the server not from the cache.
+
+## Activate/Deactivate User
+To do this once again I need to use Ajax. The main challenge here is the Activate/Deactivate button is not part of any form. Thus in order to respond to click event I need javascript which will use Ajax to create POST request. 
+
+First I need to modify the button on the user.php:
+```php
+if ($data['status'] != 0) {
+                    // code...user is activated
+                    echo '<td><button class="btn btn-success btn-xs btnActivate"
+                    idUser="'.$data["userid"].'" statusUser="0">Activated</button></td>';
+                  } else {
+                    // code...user is not activated;
+                    echo '<td><button class="btn btn-danger btn-xs btnActivate"
+                    idUser="'.$data["userid"].'" statusUser="1">Deactivated</button></td>
+```
+The code basically said if the user status is other than zero means he or she has been activated. Thus the button needs to turn into green button with activated written on it. Else is the opposite.
+
+As the users are now have active binding with the status data, then we can account them to be activated in order to gain login access. 
