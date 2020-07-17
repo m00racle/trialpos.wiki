@@ -34,6 +34,33 @@ There also possibility why this is failed because inside the static method there
 
 If we want to have a static method we need to treat it as static object. No instantiation since the static methods do not need one.
 
+Other note is about this:
+```php
+// ACTIVATE User
+$(document).on("click", ".btnActivate", function(){
+  var idUser = $(this).attr("idUser");
+```
+
+this code is used to patch the bug when using the app in small devices thus the buttons are hidden. The button render useless since it was not loaded when expanded. This make the button ready to listen even if they were not loaded yet.
+
+The second code:
+```php
+if (window.matchMedia("(max-width:767px)").matches) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Status User Terupdate',
+          text: 'Status User sudah berhasil diupdate',
+          confirmButtonText: 'OK Lanjut!',
+          allowOutsideClick: false
+        }).then((result) => {
+          if (result.value) {
+            window.location = "user";
+          }
+        });
+```
+
+this code is to actuate the changes from activated to deactivated. While using sweetalert it will redirect the window to user thus update the button format even as the button has not been loaded onto html yet.
+
 ## Add User
 To add user we use modal in the main window.
 ```html
