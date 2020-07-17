@@ -9,6 +9,7 @@ The user module needs to:
 In the userajax.php we use non static method classes. This might pose a risk since some hosting server set their system to override non static php methods. However, the code here uses instantiation and the method callings are non static type. The PHP manual stated that I can still call the static methods using non static calling (non static calling uses -> to refer the method called) but in the latest iteration it was not true. I failed to call the static method using -> notation. It is confirmed:
 ```php
 class AjaxUser {
+public $validateUser;
 static public function ajaxValidateUser()
     {
       $item = "username";
@@ -29,6 +30,8 @@ static public function ajaxValidateUser()
   }
 ```
 This code does not work since although ajaxValidatorUser method was called using static calling method the object calling it is an instantiation of the class, thus it failed to work.
+There also possibility why this is failed because inside the static method there is $this object which failed to run and read the content.
+
 If we want to have a static method we need to treat it as static object. No instantiation since the static methods do not need one.
 
 ## Add User
