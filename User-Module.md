@@ -5,6 +5,32 @@ The user module needs to:
 3. Activate or Deactivate user
 4. Delete user
 
+## NOTE AND WARNING
+In the userajax.php we use non static method classes. This might pose a risk since some hosting server set their system to override non static php methods. However, the code here uses instantiation and the method callings are non static type. The PHP manual stated that I can still call the static methods using non static calling (non static calling uses -> to refer the method called) but in the latest iteration it was not true. I failed to call the static method using -> notation. It is confirmed:
+```php
+class AjaxUser {
+static public function ajaxValidateUser()
+    {
+      $item = "username";
+      $value = $this->validateUser;
+
+      $response = UserController::ctrDataUser($item, $value);
+
+      echo json_encode($response);
+    }
+
+//object calling
+// OBJECT VALIDATE USERNAME IF THERE IS ALREADY ONE USING IT;
+  if (isset($_POST["validateUser"])) {
+    // code...use ajaxUser to validate;
+    $validator = new AjaxUser();
+    $validator -> validateUser = $_POST["validateUser"];
+    $validator::ajaxValidateUser();
+  }
+```
+This code does not work since although ajaxValidatorUser method was called using static calling method the object calling it is an instantiation of the class, thus it failed to work.
+If we want to have a static method we need to treat it as static object. No instantiation since the static methods do not need one.
+
 ## Add User
 To add user we use modal in the main window.
 ```html
@@ -335,5 +361,3 @@ The code basically said if the user status is other than zero means he or she ha
 
 As the users are now have active binding with the status data, then we can account them to be activated in order to gain login access. 
 
-## NOTE AND WARNING
-In the userajax.php we use non static method classes. This might pose a risk since some hosting server set their system to override non static php methods. However, the code here uses instantiation and the method callings are non static type. The PHP manual stated that I can still call the static methods using non static calling (non static calling uses -> to refer the method called) but in the latest iteration it was not true. I failed to call the static method using -> notation. I have not tried to use the :: notation as the static method calling notation. I still wary to the prospect that I cannot call the static method using instantiated object of the class that has static method in it. Let's try sometimes.
