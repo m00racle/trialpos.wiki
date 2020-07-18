@@ -30,9 +30,48 @@ static public function ajaxValidateUser()
   }
 ```
 This code does not work since although ajaxValidatorUser method was called using static calling method the object calling it is an instantiation of the class, thus it failed to work.
-There also possibility why this is failed because inside the static method there is $this object which failed to run and read the content.
 
-If we want to have a static method we need to treat it as static object. No instantiation since the static methods do not need one.
+### Ajax User with Static Method
+This is the patch regarding the ajax user with static methods. This is to anticipate the scenario which in some hosting servers that do not allow non static methods to be used. To do this I duplicate the userajax3.php and make it userajax5.php (ajax/userajax5.php):
+```php
+class AjaxUser
+  {
+
+    // EDIT USER;
+
+    static public function ajaxEditUser($idUser)
+    {
+      // code...execute the query and parse it in JSON;
+      $item = "userid";
+      $value = $idUser;
+
+      $response = UserController::ctrDataUser($item, $value);
+
+      echo json_encode($response);
+    }
+```
+Let's start from the static public method, here is some rules regarding this:
+1. The static method cannot take variable outside its body unless it was assigned as parameter in the method name.
+2. Thus static method cannot accept $this->variable method of assigning method.
+
+Now for the way to call the static method:
+```php
+// EDIT USER;
+  if (isset($_POST["idUser"])) {
+    $editor = new AjaxUser();
+    $idUser = $_POST["idUser"]; // NOTE: this is a bad practice!
+    $editor -> ajaxEditUser($idUser);
+  }
+```
+
+As for the means to call the static method here are some caveats:
+1. The class that contains the static methods can still be instantiated but the statics methods cannot!
+2. This is why I can still instantiate the AjaxUser class as $editor and call the static methods as part of the #editor object
+3. As explained above the static methods cannot accept variables from outside even with the $this->variable keyword thus the $editor->idUser variable assignment need to be changed just as local variable $idUser = .....
+4. Then we can still call the static method using non static method calling using -> notation instead of :: notation.
+5. But the limitation still exist we need to attach the external variables as parameter to the static method calls.
+
+This is a precious insight for me to understand more about static nature of properties and methods in php. I still believe using too much static properties and methods in any programming is not a best practice but in order to override some hosting server limitation this has to be done.
 
 Other note is about this:
 ```php
