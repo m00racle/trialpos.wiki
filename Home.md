@@ -13,3 +13,5 @@ There are also some plugins and templates:
 
 # NOTES
 1. The classes in the php files have mostly static methods this is due to precaution since some host servers have set their php.ini configuration to prevent the non static methods to run.
+2. In the products inventory I need to distinguish consignment and overhead products since the way it will be recorded is different.
+3. Some accounting methods need to be added to record payment to suppliers. 
