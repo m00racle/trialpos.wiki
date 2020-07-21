@@ -14,3 +14,12 @@ The database table for the supplier is different from the course which only made
 
 From the diagrams it seems this module is simpler compared to the user module.
 
+## Supplier
+
+In the database for the app there will be separated by suppliers. Even as there are two similar products but each must have different suppliers will have different product codes and handled differently.
+
+In the future suppliers will also be grouped into different types according the collaboration with the in house. Most of the in house products are beverages thus it will mostly consist of indirect overhead cost of inventories. 
+
+The consignment will mostly the easiest to record in terms of inventory management. The goods inputs are in the number of products basis. Thus in the stock control it can be measured as direct cost of good sold.
+
+The rent type of suppliers will be another challenge since it will focus on the profit share after direct sales and we are not have the direct control over the stock of their goods.
