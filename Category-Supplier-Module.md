@@ -8,6 +8,8 @@ The classes here are still contained in model, view, and controller.
 
 ![class diagram supplier](https://i.ibb.co/VpFQBpt/class-diagram-supplier.jpg)
 
+As always the view is consist of the php file handling the static view with javascript file to handle dynamic changes during the view stages. To send request (POST and GET) from non form element such as the dynamic view of a action buttons (edit and delete) we use javascript and ajax. 
+
 The database table for the supplier is different from the course which only made category rather than supplier table.
 
 ![table design suppliers](https://i.ibb.co/Q9zFvPY/database-table-for-supplier.jpg)
