@@ -1,5 +1,4 @@
 # UML (Unified Modelling Language) Diagrams
-This Diagram is last updated after the user_module commit [da7d9fef85469de52ccef3d4c90a96b7797137f6](https://github.com/mooracle/trialpos/commit/da7d9fef85469de52ccef3d4c90a96b7797137f6):
-
+This is the list of diagrams that shows the whole associations in this project code
 ## Class Diagram
-
+![UML Class Diagram](https://github.com/mooracle/trialpos/blob/master/docs/2020-07-29_UML-class.jpg)
