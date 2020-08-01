@@ -31,6 +31,12 @@ static public function ajaxValidateUser()
 ```
 This code does not work since although ajaxValidatorUser method was called using static calling method the object calling it is an instantiation of the class, thus it failed to work.
 
+## UML DIAGRAMS
+### Class Diagram
+
+Here is the part of the class diagram which focus on the user and login module part.
+![UML class diagram for user and login](https://github.com/mooracle/trialpos/blob/master/docs/user-uml-class.jpg)
+
 ### Ajax User with Static Method
 This is the patch regarding the ajax user with static methods. This is to anticipate the scenario which in some hosting servers that do not allow non static methods to be used. To do this I duplicate the userajax3.php and make it userajax5.php (ajax/userajax5.php):
 ```php
