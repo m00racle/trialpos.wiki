@@ -80,6 +80,28 @@ this is the JSON data which also includes the button which has the Add functiona
 
 The controller handling the data processing is handled using the existing Controller Product class. This is a very practical way to make data table content. The ajax class is needed since the data on the product needed to be displayed is different from the product data table.
 
+The data table used in large screen has action button to add the product to the sell list:
+![sales data table mock up](https://github.com/mooracle/trialpos/blob/master/docs/LargeScreenTable%20Data.jpg)
+
+The large screen allows the data table and the sales inputs table to be viewed side by side. As the product is added to the sales list the button turns grey and becoming inactive. When the user then cancel a product from sales then the button will turns back to active with blue colored button.
+
+In order to allow this kind of dynamic behavior then the view needs to incorporate J Query functions that handles the click event. Here is the activity diagrams of this dynamic behavior:
+![activity diagram for dynamic data table](https://github.com/mooracle/trialpos/blob/master/docs/UML-activity_large_create_sales_table.jpg)
+
+The left side diagram is handling the event when the product is canceled products from the sales table. Note the activity branches depending whether the product removed from the sales table present on the data table view or not. Here is the code:
+```javascript
+// IDEA: if the product is already viewed just change the add button back to active but don't update the local storage;
+  if ($("button.recoverButton[idProduct='"+idProduct+"']").length) {
+    $("button.recoverButton[idProduct='"+idProduct+"']").removeClass("btn-default");
+    $("button.recoverButton[idProduct='"+idProduct+"']").addClass("btn-primary addProduct");
+  } else {
+    // IDEA: if the product canceled is not inview yet just add it into the localStorage to be updated later when viewd;
+    idRemovedProduct.push({"idProduct":idProduct}); // NOTE: this append the latest removed product to the array just in case the tracker does not find it in the first table view;
+    localStorage.setItem("removedProduct", JSON.stringify(idRemovedProduct));
+  }
+```
+
+If the product is in the data table view is denoted with if the object button with the class of recoverButton and has id of the id product that was being removed has length. As weird as it sounds this method actually works. In this if statement basically we ask the web app to test if there is the object by measuring the size of the object. If the size is 0 then it will be false (or maybe if the result is null then it will return false not 0) and then means the object is not present in the data table view. 
 ## Create Sales in Smaller Devices
 Due to the limited space in the smaller devices such as tablet and smartphone then the product table will not be able to be viewed.
 
