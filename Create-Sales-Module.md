@@ -78,6 +78,9 @@ $dataJson= '{
 
 this is the JSON data which also includes the button which has the Add functionality which has two distinct classes: addProduct and recoverButton. those two classes are needed to dynamically changes the state of the Add button when the product associated with it added or removed from the sales list.
 
+The controller handling the data processing is handled using the existing Controller Product class. This is a very practical way to make data table content. The ajax class is needed since the data on the product needed to be displayed is different from the product data table.
+
+## Create Sales in Smaller Devices
 Due to the limited space in the smaller devices such as tablet and smartphone then the product table will not be able to be viewed.
 
 The notion when the user selected the product then the product mos not be selected to avoid double counting. 
