@@ -101,7 +101,10 @@ The left side diagram is handling the event when the product is canceled product
   }
 ```
 
-If the product is in the data table view is denoted with if the object button with the class of recoverButton and has id of the id product that was being removed has length. As weird as it sounds this method actually works. In this if statement basically we ask the web app to test if there is the object by measuring the size of the object. If the size is 0 then it will be false (or maybe if the result is null then it will return false not 0) and then means the object is not present in the data table view. 
+If the product is in the data table view is denoted with if the object button with the class of recoverButton and has id of the id product that was being removed has length. As weird as it sounds this method actually works. In this if statement basically we ask the web app to test if there is the object by measuring the size of the object. If the size is 0 then it will be false (or maybe if the result is null then it will return false not 0) and then means the object is not present in the data table view.
+
+If the product is not present in the current data table view then we make the tuple in the form of JSON format then store it to update the localStorae. Note the localStorage here is the internal browser memory hence the name local. This list will be the reference to change the condition of the add button when the view on the data table changed or refreshed that show the product in question.
+
 ## Create Sales in Smaller Devices
 Due to the limited space in the smaller devices such as tablet and smartphone then the product table will not be able to be viewed.
 
