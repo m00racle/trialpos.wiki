@@ -9,7 +9,10 @@ This is the class that related to the Create Sales module.
 
 
 ## View for Create Sales Module
-The view for the create sales module is divided into two modes: for the large screen and the mid to small size devices. The main difference between the two views is the way the product table is displayed. In the large or high resolution screens the product table can be displayed on screen. Thus the user can just select the product from the table directly. In order to display the table we use the data table script:
+The view for the create sales module is divided into two modes: for the large screen and the mid to small size devices. The main difference between the two views is the way the product table is displayed. In the large or high resolution screens the product table can be displayed on screen. 
+
+### Data Table for Sales in Large Screen
+Thus the user can just select the product from the table directly. In order to display the table we use the data table script:
 ```javascript
 $('#tableProductsForSale').DataTable( {
         "ajax": "ajax/datatablesalesajax.php",
