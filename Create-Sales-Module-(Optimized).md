@@ -76,3 +76,9 @@ Note the data-toggle for this Add Product button now is a modal with the id of m
 </div>
 ```
 This is the modal Add Product which called by the Add Product button. The main point here is the content is the same structure as the main table. The table classes are also the same but the id is different since id supposed to be unique. The class tableProducts is needed to refer the loading of the data table and the dynamic behavior of buttons in the table for adding and handle event such as removing products from sales form back to the product list. In the footer section of the modal there is Button with the text Done to close the AddProduct modal. 
+
+![view comparison between main and modal table](#)
+
+One thing need to be noted is when the modal is showing the sales form is still in active view. Thus we can treat the modal the same as the main conventional table located on the right side of the sales form. However, one must also remember the main table and the modal table are two different object which has their own elements in it. The classes involved inside both tablets are good to instantiate any dynamic behaviors into each table at the same time. 
+
+### Modify the Dynamic Behavior Handler
