@@ -114,3 +114,45 @@ The ajax function will redirect the request to datatableajax.php to handle the d
 $actionButtons = "<div class='btn-group'><button class='btn btn-primary addProduct recoverButton' idProduct='".$productData[$i]["id"]."'>Add</button></div>";
 ```
 This is the handling of action button that will be presented on each table data row from the table. Things to be noted here is the classes related to the $actionButtons variable prepared for the JSON data: btn and btn-primary are standard Bootstrap button classes. The btn-primary will have blue color unless determined otherwise. The addProduct and recoverButton are custom classes that will be used to add products and turns the button appearance depending on whether the product is added to the sales form or not. 
+
+Another button is the stock button which will change color according to the number of stock remaining in the product database. This also will create warning if the stock is empty and prevents the add product process to the sales form. The handler is also located in the datatablesalesajax.php file. 
+```php
+// checking stocks;
+            if ($productData[$i]["stock"] <= 10) {
+              $stock = "<button class='btn btn-danger'>".$productData[$i]["stock"]."</button>";
+
+              // --if ($productData[$i]["stock"] <= 10)
+            } elseif ($productData[$i]["stock"] > 10 && $productData[$i]["stock"] <=15) {
+              $stock = "<button class='btn btn-warning'>".$productData[$i]["stock"]."</button>";
+
+              // --elseif ($productData[$i]["stock"] > 10 && $productData[$i]["stock"] <=15)
+            } else {
+              $stock = "<button class='btn btn-success'>".$productData[$i]["stock"]."</button>";
+
+              // -- else of if ($productData[$i]["stock"] <= 10)
+            }
+```
+
+
+The limit is if the stock below 15 it will change to warning button, and after it drops below 10 then it turns into danger. When the stock is zero it will trigger the sweet alert warning and cancel the add Product process which controlled in the JQuery file view/js/sales.js:
+```javascript
+if (stock == 0) {
+        // IDEA: put sweetalert2 then the response is none but in the end of the test just put return to escape the success function;
+        Swal.fire({
+          icon: 'error',
+          title: 'Stock ' +description+ ' Habis!',
+          text: 'sementara produk tidak tersedia!',
+          confirmButtonText: 'OK!'
+        });
+        // IDEA: change the button to be deactivated to prevent future addition before restocking!
+        $("button.recoverButton[idProduct='"+idProduct+"']").addClass("btn-primary addProduct");
+        if (!$(targetButton).length) {
+          console.log("reverse target button");
+          // IDEA: put the changes into the localStorage;
+          idUpdateProduct.push({"tableId":otherTable,"update":"remove","idProduct":idProduct});
+          localStorage.setItem("updateProduct", JSON.stringify(idUpdateProduct));
+        }
+
+        return;
+``` 
+The return statement in the end of the code will prevent add product process to the sales form. Meanwhile before that the add button will be returned to the add status. If the other table is not stand by with the view of the specific product the updateList in the local storage will be updated with add and remove updates (since before this the add update was already added to the local storage).
