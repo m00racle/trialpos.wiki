@@ -155,4 +155,5 @@ if (stock == 0) {
 
         return;
 ``` 
-The return statement in the end of the code will prevent add product process to the sales form. Meanwhile before that the add button will be returned to the add status. If the other table is not stand by with the view of the specific product the updateList in the local storage will be updated with add and remove updates (since before this the add update was already added to the local storage).
+The return statement in the end of the code will prevent add product process to the sales form. Meanwhile before that the add button will be returned to the add status. If the other table is not stand by with the view of the specific product the updateProduct in the local storage will be updated with add and remove updates (since before this the add update was already added to the local storage).
+
