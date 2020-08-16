@@ -82,3 +82,35 @@ This is the modal Add Product which called by the Add Product button. The main p
 One thing need to be noted is when the modal is showing the sales form is still in active view. Thus we can treat the modal the same as the main conventional table located on the right side of the sales form. However, one must also remember the main table and the modal table are two different object which has their own elements in it. The classes involved inside both tablets are good to instantiate any dynamic behaviors into each table at the same time. 
 
 ### Modify the Dynamic Behavior Handler
+This is where the Jquery comes into play. There are four main task here:
+1. Handles dynamic data
+2. Add Product
+3. Remove Product
+4. Add new customer
+5. handle sales form data
+
+The first and second functions are the main focus on this first optimization. First we need to load the data table on the product. Not all data will be loaded we just need:
+1. id
+2. code
+3. Picture
+4. Description
+5. Stock
+6. Selling Price
+
+The loading of the dynamic data table uses the reliable data table function script from JQuery:
+```javascript
+$(".tableProducts").DataTable( {
+        "ajax": "ajax/datatablesalesajax.php",
+        "deferRender": true,
+        "retrieve": true,
+        "processing": true
+    } );
+```
+NOTE: for the optimization we uses tableProducts class rather specific id in the previous commits. This is because we want all tables in the main view and the modal being loaded almost simultaneously. 
+
+The ajax function will redirect the request to datatableajax.php to handle the data request to the ControllerProduct class.
+```php
+// set action buttons;
+$actionButtons = "<div class='btn-group'><button class='btn btn-primary addProduct recoverButton' idProduct='".$productData[$i]["id"]."'>Add</button></div>";
+```
+This is the handling of action button that will be presented on each table data row from the table. Things to be noted here is the classes related to the $actionButtons variable prepared for the JSON data: btn and btn-primary are standard Bootstrap button classes. The btn-primary will have blue color unless determined otherwise. The addProduct and recoverButton are custom classes that will be used to add products and turns the button appearance depending on whether the product is added to the sales form or not. 
