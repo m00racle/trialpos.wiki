@@ -109,3 +109,21 @@ If the product is not present in the current data table view then we make the tu
 Due to the limited space in the smaller devices such as tablet and smartphone then the product table will not be able to be viewed.
 
 The notion when the user selected the product then the product mos not be selected to avoid double counting. 
+
+## Total Price with Product Quantity Updates
+Whenever the user updates the product quantity in the sales form the price (total price per product) should change also. 
+```javascript
+$(".salesForm").on("change", "input.newProductQuantity", function(){
+....
+ // IDEA: get the product price from the product price object element that already has attribute productPrice;
+  var productPriceObject = $(this).parent().parent().children(".inputPrice").children().children(".newProductPrice");
+  var productPrice = $(productPriceObject).attr("productPrice");
+  // console.log("product price", productPrice);// DEBUG:
+
+  // // IDEA: the current total price is product quantity (convert first to Number) * product price;
+  $(productPriceObject).val(productPrice * Number($(this).val()));
+....
+  // --$(".salesForm").on("change", "input.newProductQuantity", function()
+})
+```
+From this snippet of code the main function is there to handle the changes in product quantity input as an event. Things to note here is the usage of function Number() which in Javascript converts the string into number. This is important since many selector attributes are in String type while the mathematics operations are using numbers. The Number function converts the String to number and making sure no bugs in the math operations.
