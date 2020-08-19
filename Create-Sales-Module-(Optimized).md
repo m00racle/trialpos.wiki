@@ -164,3 +164,58 @@ Here is the activity diagram for the Add Product to the Sales form:
 This activity diagram shows how the process of updating both modal and main data table. This process is done since both data tables are using the same class. Thus when loading both data tables are ready to use. However, when we add product from main table it will not always update the modal data table. If the product added is present in the view of both main and modal data tables, then the add button status on both tables will directly changed. However, if the product is not present in the view of the other table (the opposite of the table which the product was added from) then the add button status on the other table will not be updated. This is the first challenge on make the whole app function as it supposed to be. 
 
 On the previous version the small screen device add product mechanism cannot update the main table add button status. Therefore if the device change orientation and shift to large screen mode then the main table will be bugged since it failed to be updated. It is likely that the previous version was developed with the assumption that the user device will not cover the transition range from small device to large screen. 
+
+## JQUERY NUMBER PLUGIN
+By default Javascript and in this case JQuery does not have in house functions or libraries to format number. Thus in order to provide abilities to format numbers we need to install script [JQuery Number Format](https://github.com/customd/jquery-number). There some notes here:
+1. In order to make this work there are two files needs to be downloaded and put in the same page.
+2. The main file is the [jquery.number.min.js](https://github.com/customd/jquery-number/blob/master/jquery.number.min.js).
+3. The next support file that must exist is the [jquery.number.min.js.map](https://github.com/customd/jquery-number/blob/master/jquery.number.min.js.map).
+
+CAUTION:
+For the [jquery.number.min.js.map](https://github.com/customd/jquery-number/blob/master/jquery.number.min.js.map), some direct modification needs to be done:
+```javascript
+// 20200820003540
+// https://raw.githubusercontent.com/customd/jquery-number/master/jquery.number.min.js.map
+
+{
+  "version": 3,
+  "file": "jquery.number.min.js",
+  "sources": [
+    "?"
+  ],
+  "names": [
+    "$",
+    "setSelectionRange",
+.....
+```
+The part on the top of the JSON code:
+```javascript
+// 20200820003540
+// https://raw.githubusercontent.com/customd/jquery-number/master/jquery.number.min.js.map
+
+```
+This part needs to be deleted, since this is supposed to be JSON query thus this comments will create bugs.
+
+### How to Use the JQuery Number Format
+In order to make this work the script reference needs to be added in the template.php file. For example:
+```html
+ <!-- JQuery Number Plugin; -->
+  <script src="view/plugins/jqueryNumber/jquery.number.min.js"></script>
+```
+Then the documentation on the implementation can be seen in the [README.markdown](https://github.com/customd/jquery-number/blob/master/README.markdown).
+
+There are some additional notes regarding this documentation. We can also use custom number format in the as typed mode using this syntax:
+```javascript
+$('input.number').number( true, 2 );//this will result for example: 1,000.00
+
+// in order to use custom format:
+$('input.number').number( true, 2, ',', '.' ); // this will result for example: 1.000,00
+
+//thus the syntax:
+$('input.number').number( true, [number of decimal digits], '[decimal separator]', '[thousand separator]');
+```
+Since my local format use '.' as thousand separator and ',' as decimal separator I need to use custom formatting for the numbers.
+
+CAUTION: In order to the formatting to work the HTML attribute type must not be a number but must be text!
+
+Then when we need to use the attribute for mathematical operations we need to add Number() Javascript in house function to convert it to number to avoid bugs.
