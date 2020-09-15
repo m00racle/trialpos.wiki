@@ -1,6 +1,10 @@
 # Optimization 
 This optimization is branched from the sales module branch but from the previous commit SHA 8b973c5. Thus it still convey the previous commits in the sales module branch. The main difference is the optimization does not include the latest select input form used for smaller screen devices.
 
+##UML Diagram
+This is the UML diagram for the Create-Sales module. 
+![UML Class Diagram for Create Sales Module](https://github.com/mooracle/trialpos/blob/master/docs/2020-06-21_UML-class-createSales.png)
+
 ## Reason to Change
 This page will documenting the optimization of the Create Sales Module. There are few things that makes this optimization is required:
 1. The data table update (redraw) initially has some bugs. 
