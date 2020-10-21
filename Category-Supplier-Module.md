@@ -25,3 +25,9 @@ In the future suppliers will also be grouped into different types according the 
 The consignment will mostly the easiest to record in terms of inventory management. The goods inputs are in the number of products basis. Thus in the stock control it can be measured as direct cost of good sold.
 
 The rent type of suppliers will be another challenge since it will focus on the profit share after direct sales and we are not have the direct control over the stock of their goods.
+
+##Final Verdict
+The Category and Supplier modules will be made separately. In the practical level in the long term both will be needed. The current condition is using the Category module but the content of the module handles supplier management. However, since the controller, model, and even ajax files were set from the beginning of the project thus the naming is not consistent with the content of those files. 
+
+### Solution
+Since the content of category related were set to handle suppliers then it will be more practical to rename each file to supplier related names.
