@@ -16,5 +16,6 @@ The TODO list:
 3. ajax/datatableproductsajax.php; this is mostly in the data JSON part of the Ajax handler. 
 4. view/js/sales.js here is the most complicated part of the whole code. 
 5. view/js/product.js; here we only have one thing to be modified in the Ajax part of the jQuery part.
+6. ajax/datatablesalesajax.php; here is the ajax handler for the Jquery of the create sales handler.
 
 Please in order to test this.
