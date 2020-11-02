@@ -10,3 +10,11 @@ In the previous commits the stock is related to each product table. Also the sal
 In order to handle transactions of goods in the business the app needs to make two more tabs. The first one is Category and the second one is Inventory. Category will be very straightforward since this will only consist the group of goods or services sold by the business. 
 
 The inventory will consist more and less like the product tab. 
+The TODO list:
+1. view/module/create-sales.php (2 TODOs)
+2. view/module/product.php (3 TODOs) the basic dynamic data, the add stock, and the edit stock.
+3. ajax/datatableproductsajax.php; this is mostly in the data JSON part of the Ajax handler. 
+4. view/js/sales.js here is the most complicated part of the whole code. 
+5. view/js/product.js; here we only have one thing to be modified in the Ajax part of the jQuery part.
+
+Please in order to test this.
