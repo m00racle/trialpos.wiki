@@ -6,6 +6,10 @@ Since this app will be redesigned to handle more complex transactions then some 
 
 In the previous commits the stock is related to each product table. Also the sales requires stock checking to allow the sales transaction to continue. Unfortunately, since the product is not really directly related to the ready to sell inventory thus the stock might not represent the data needed. As this is also used as qualifier for a transaction could be done then when the transaction is considered null it will invoke a bug or even error.
 
+Please note that some of the functions in the web app page are asynchronous. Meaning those functions must be handled differently. This means when removing the stock data from the dynamic table I need to make sure all the stock variables in the dynamic data table ajax also being removed.
+
+These asynchronous Ajax already have TODOs attached to it thus can be removed as soon as possible.
+
 ## 2020-10-22 Modify the Mockups and Make the view for Inventory and Category
 In order to handle transactions of goods in the business the app needs to make two more tabs. The first one is Category and the second one is Inventory. Category will be very straightforward since this will only consist the group of goods or services sold by the business. 
 
