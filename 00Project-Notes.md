@@ -10,6 +10,7 @@ Please note that some of the functions in the web app page are asynchronous. Mea
 
 These asynchronous Ajax already have TODOs attached to it thus can be removed as soon as possible.
 
+
 ## 2020-10-22 Modify the Mockups and Make the view for Inventory and Category
 In order to handle transactions of goods in the business the app needs to make two more tabs. The first one is Category and the second one is Inventory. Category will be very straightforward since this will only consist the group of goods or services sold by the business. 
 
@@ -23,3 +24,15 @@ The TODO list:
 6. ajax/datatablesalesajax.php; here is the ajax handler for the Jquery of the create sales handler.
 
 Please in order to test this.
+
+## 2020-11-11 Modifying The Stock Data 
+After further consideration I think it is unwise if left the table of the product with no information on stocks. It will be better to modify the stock to be tracked or untracked. If the stock of the product is tracked then we will show it remaining stocks. If not we will just show untracked.
+
+This will also link the stock of the raw material and product inventory since there will be three possible scenario on connection between them:
+1. the raw material is ready to sell material such as in consignment arrangement
+2. the raw material is component of the product with clear measurement of consumption per product ready to sell.
+3. the raw material is component of the product but it will be hard to be measured exactly how much per product ready to sell.
+All of those three scenarios must be addressed!
+
+Therefore instead of focusing the group category on the product sold I think both raw material and product must be free of category but instead we make sure that the two have clear connection. 
+There are some TODOs in the steps to accommodate the 
