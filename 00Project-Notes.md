@@ -35,4 +35,6 @@ This will also link the stock of the raw material and product inventory since th
 All of those three scenarios must be addressed!
 
 Therefore instead of focusing the group category on the product sold I think both raw material and product must be free of category but instead we make sure that the two have clear connection. 
-There are some TODOs in the steps to accommodate the 
+There are some TODOs in the steps to accommodate the [2020-10-22 entry above](https://github.com/mooracle/trialpos/wiki/00Project-Notes#2020-10-22-modify-the-mockups-and-make-the-view-for-inventory-and-category) which must be cleared also. We can take this opportunity to modify each steps and trace back to recognize what can be done to improve the app performance and functionalities.
+
+This will takes the modification of the database design also. In order to accommodate the product list table we need to add another table to the database design. Fortunately we haven't started the elimination of the TODOs yet. Thus we can still design better database design with focus on this note. After this please refer to the project card for more updates!
